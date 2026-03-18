@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, Zeeyuna! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Background Soft Pink (lebih imut) */
+            background-color: #ffeef2;
+            color: #d8436e; /* Merah Muda Tua dari lipstik/aksen foto */
+            font-family: 'Varela Round', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Dekorasi Sparkle/Emoji acak di background */
+        body::after {
+            content: "💖 ✨ 🍒 🎀 ⭐ 👑";
+            font-size: 1.5rem;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.3;
+        }
+
+        .chat-container {
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 25px rgba(216, 67, 110, 0.1);
+            position: relative;
+            border: 2px solid rgba(216, 67, 110, 0.2);
+        }
+
+        /* Label di atas yang lebih ramah */
+        .chat-container::before {
+            content: "Zeeyuna K Bozz Cees Check 💖";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #d8436e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(216, 67, 110, 0.2);
+        }
+
+        #typewriter {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            min-height: 100px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2rem;
+            background-color: #d8436e;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+            border-radius: 50%; /* Kursor bulet biar imut */
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        #chat-section {
+            display: none;
+            border-top: 1px solid rgba(216, 67, 110, 0.1);
+            padding-top: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            background: #fff;
+            border: 1px solid rgba(216, 67, 110, 0.2);
+            padding: 12px 15px;
+            color: #d8436e;
+            font-family: inherit;
+            outline: none;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #d8436e;
+            box-shadow: 0 0 10px rgba(216, 67, 110, 0.1);
+        }
+
+        button {
+            background-color: #ffeef2;
+            color: #d8436e;
+            border: 2px solid #ffeef2;
+            padding: 12px;
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #d8436e;
+            color: #fff;
+            transform: scale(1.02);
+        }
+
+        #status {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #d8436e;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div id="typewriter"></div>
+        
+        <div id="chat-section">
+            <div class="input-wrapper">
+                <label for="userMessage">> Send a message to Me:</label>
+                <input type="text" id="userMessage" placeholder="Leave a cute vibe here..." autocomplete="off">
+                <button onclick="sendMessage()">Sparkle! ✨</button>
+            </div>
+            <p id="status"></p>
+        </div>
+    </div>
+
+    <script>
+        // Pesan pembuka yang lebih ramah & imut
+        const text = "> Hello! ✨ \n> Profile: Zeeyuna K Bozz Cees.\n\nOkay, aku tau kamu cantik, tapi ada sisi imutnya kan? 😉\n\nKarena kamu terlalu imut di foto, kenapa gak kirim pesan ke aku? \nAku di balik layar ini lho...";
+        
+        let i = 0;
+        const speed = 35; // Kecepatan ngetik lebih cepet
+        const typewriterElement = document.getElementById("typewriter");
+
+        function typeWriter() {
+            if (i < text.length) {
+                let char = text.charAt(i);
+                typewriterElement.innerHTML = text.substring(0, i + 1).replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                document.querySelector(".cursor").remove();
+                document.getElementById("chat-section").style.display = "block";
+            }
+        }
+
+        window.onload = typeWriter;
+
+        // Fungsi kirim pesan ke Bot Telegram Mahendra
+        function sendMessage() {
+            const msgInput = document.getElementById("userMessage");
+            const msg = msgInput.value;
+            const status = document.getElementById("status");
+            
+            if (!msg) {
+                status.innerText = "> Ops, input cannot be empty. 💖";
+                return;
+            }
+
+            // Data bot kamu
+            const token = "8623548670:AAEtXCTS3qK0bpxJZuGFaQ1Djk9YNK6z5mU"; 
+            const chat_id = "6375030733"; 
+            const textMsg = encodeURIComponent(`Zeeyuna sent you a cute message ✨:\n\n"${msg}"`);
+            const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${textMsg}`;
+
+            status.style.color = "#d8436e";
+            status.innerText = "> Sending your magic... 🍒";
+
+            fetch(url)
+                .then(response => {
+                    if (response.ok) {
+                        status.innerText = "> Got it! Talk to you soon, Bozz. 😉";
+                        msgInput.value = "";
+                    } else {
+                        status.innerText = "> Something went wrong... try again? 💔";
+                    }
+                })
+                .catch(err => {
+                    status.innerText = "> Offline. But I know you're still cute. 😉";
+                });
+        }
+    </script>
+</body>
+</html>
